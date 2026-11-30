@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Intake {
 
     private DcMotor intake;
-    private Servo flower;
+    private Servo flowerLeft, flowerRight;
     public Servo blocker;
 
     public boolean intakeOn = false;
@@ -22,21 +22,31 @@ public class Intake {
     public Intake(HardwareMap hardwareMap) {
         intake = hardwareMap.get(DcMotor.class, "intake");
         blocker = hardwareMap.get(Servo.class, "stopperServo");
-        flower = hardwareMap.get(Servo.class, "flowerServo");
+        flowerLeft = hardwareMap.get(Servo.class, "flowerServoLeft");
+        flowerRight = hardwareMap.get(Servo.class, "flowerServo");
     }
 
+    public void flowerCustom(double servoPos){
+        ///TODO: change servos or something because they are travelling in opposite directions
+        flowerLeft.setPosition(servoPos);
+        //flowerRight.setPosition(servoPos);
+    }
+
+    public void flowerZero(double servoPos){
+        flowerCustom(0);
+    }
     public void flower(){
-        flower.setPosition(0.07);
+        flowerCustom(0.10);
         flowerEngaged = true;
     }
 
     public void upperflower(){
-        flower.setPosition(0.1);
+        flowerCustom(0.1);
         flowerEngaged = true;
     }
 
     public void unflower(){
-        flower.setPosition(.65);
+        flowerCustom(.65);
         flowerEngaged = false;
     }
 

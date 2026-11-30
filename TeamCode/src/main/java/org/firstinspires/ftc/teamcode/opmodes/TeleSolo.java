@@ -21,6 +21,7 @@ public class TeleSolo extends CommandOpMode {
 
         //multipleTelemetry = new MultipleTelemetry(FtcDashboard.getInstance().getTelemetry(), telemetry);
 
+        robot.intake.flower();
         robot.intake.block();
     }
 
