@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.config.CommandOpMode;
 import org.firstinspires.ftc.teamcode.config.robot.Robot;
+import org.firstinspires.ftc.teamcode.config.subsystems.Flywheel;
 
 @TeleOp
 public class Tele2 extends CommandOpMode {
@@ -62,8 +63,8 @@ public class Tele2 extends CommandOpMode {
         if(gamepad1.squareWasPressed())robot.intake.flower();
         if(gamepad1.circleWasPressed())robot.intake.unflower();
 //
-        if(gamepad2.dpadUpWasPressed() || gamepad1.dpadUpWasPressed()) robot.flywheel.adjustTarget(10);
-        if(gamepad2.dpadDownWasPressed() || gamepad1.dpadDownWasPressed()) robot.flywheel.adjustTarget(-10);
+        if(gamepad2.dpadUpWasPressed() || gamepad1.dpadUpWasPressed()) Flywheel.velocityTransfer += .05;
+        if(gamepad2.dpadDownWasPressed() || gamepad1.dpadDownWasPressed()) Flywheel.velocityTransfer -= .05;
 
         //robot.flywheel.forPose(robot.follower.pose(), robot.shootTarget);
 
@@ -114,6 +115,10 @@ public class Tele2 extends CommandOpMode {
             robot.flywheel.deactivate();
         }
 
+        if(gamepad2.squareWasPressed()){
+            robot.flywheel.setTarget(robot.flywheel.calculateRPM(robot.drivetrain.distance()));
+        }
+
 //        if(gamepad1.dpadUpWasPressed()) robot.flywheel.kP += 0.0001;//robot.flywheel.adjustTarget(100);
 //        if(gamepad1.dpadDownWasPressed()) robot.flywheel.kP -= 0.0001;//robot.flywheel.adjustTarget(-100);
 //
@@ -127,7 +132,10 @@ public class Tele2 extends CommandOpMode {
         telemetry.addData("kp", robot.flywheel.kP);
         telemetry.addData("ks", robot.flywheel.kS);
         telemetry.addData("kv", robot.flywheel.kV);
-        //telemetry.addData("DISTANCE FROM GOAL", robot.drivetrain.distance());
+        telemetry.addData("--------", 000000);
+        telemetry.addData("DISTANCE FROM GOAL", robot.drivetrain.distance());
+        telemetry.addData("PROJECTED SPEED", robot.flywheel.calculateRPM( robot.drivetrain.distance()));
+        telemetry.addData("K VALUE: ", Flywheel.velocityTransfer);
 
         if(robot.drivetrain.follower.pose().y() > 72){
             robot.flywheel.forPose(robot.drivetrain.follower.pose(), new Pose(58, 80));

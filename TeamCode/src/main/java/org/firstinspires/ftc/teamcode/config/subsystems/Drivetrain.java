@@ -4,14 +4,13 @@ package org.firstinspires.ftc.teamcode.config.subsystems;
 import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 
 import com.pedropathing.controllers.Controller;
-import com.pedropathing.controllers.PIDController;
+import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.config.pedro.Constants;
@@ -48,6 +47,8 @@ public class Drivetrain {
         return Math.signum(raw) * Math.pow(raw, 2);
     }
 
+
+
     public double autoAlign() {
 
         double x = follower.pose().x();
@@ -61,29 +62,31 @@ public class Drivetrain {
         double angleTwo;
 
         if (y < 72) {
+            /*
             if (x > 48 && x < 68 && y > 12) {
                 if (x < 55) {
                     angleOne = Math.toDegrees(Math.atan2(60 - y, 67 - x)) + 180;
                 } else {
                     angleOne = Math.toDegrees(Math.atan2(60 - y, 48 - x)) + 180;
                 }
-            }else{
+            }*/
                 angleOne = Math.toDegrees(Math.atan2(52 - y, 48 - x)) + 180;
                 angleTwo = Math.toDegrees(Math.atan2(52 - y, 68 - x)) + 180;
                 angleOne = (angleOne + angleTwo) * .5;
-            }
+
         }else {
+            /*
             if (x > 48 && x < 68 && y < 132) {
                 if (x < 55) {
                     angleOne = Math.toDegrees(Math.atan2(80 - y, 67 - x)) + 180;
                 } else {
                     angleOne = Math.toDegrees(Math.atan2(80 - y, 48 - x)) + 180;
                 }
-            }else {
+            }*/
                 angleOne = Math.toDegrees(Math.atan2(88 - y, 48 - x)) + 180;
                 angleTwo = Math.toDegrees(Math.atan2(88 - y, 68 - x)) + 180;
                 angleOne = (angleOne + angleTwo) * .5;
-            }
+
         }
 
 
@@ -138,7 +141,7 @@ public class Drivetrain {
         return aimAngle;
     }
 
-    public double distance(){
+    public double distance() {
 
         double x = follower.pose().x();
         double y = follower.pose().y();
@@ -151,6 +154,7 @@ public class Drivetrain {
         double angleTwo;
 
         if (y < 72) {
+            /*
             if (x > 48 && x < 68 && y > 12) {
                 if (x < 55) {
                     aimPosX = 67;
@@ -159,16 +163,17 @@ public class Drivetrain {
                     aimPosX = 48;
                     aimPosY = 60;
                 }
-            } else {
-                angleOne = Math.toDegrees(Math.atan2(52 - y, 48 - x)) + 180;
-                angleTwo = Math.toDegrees(Math.atan2(52 - y, 68 - x)) + 180;
-                angleOne = (angleOne + angleTwo) * .5;
+            } */
+            angleOne = Math.toDegrees(Math.atan2(52 - y, 48 - x)) + 180;
+            angleTwo = Math.toDegrees(Math.atan2(52 - y, 68 - x)) + 180;
+            angleOne = (angleOne + angleTwo) * .5;
 
-                aimPosY = 60;
-                aimPosX = x + (aimPosY - y)/angleOne;
-            }
+            aimPosY = 60;
+            aimPosX = x + (aimPosY - y) / Math.tan(Math.toRadians(angleOne));
 
-        }else {
+
+        } else {
+            /*
             if (x > 48 && x < 68 && y < 132) {
                 if (x < 55) {
                     aimPosX = 67;
@@ -177,16 +182,17 @@ public class Drivetrain {
                     aimPosX = 48;
                     aimPosY = 80;
                 }
-            }
+            }*/
             angleOne = Math.toDegrees(Math.atan2(88 - y, 48 - x)) + 180;
             angleTwo = Math.toDegrees(Math.atan2(88 - y, 68 - x)) + 180;
             angleOne = (angleOne + angleTwo) * .5;
 
             aimPosY = 80;
-            aimPosX = x + (aimPosY - y)/angleOne;
-        }
+            aimPosX = x + (aimPosY - y) / Math.tan(Math.toRadians(angleOne));
 
-       return Math.pow(x - aimPosX, 2) + Math.pow(y - aimPosY, 2);
+
+        }
+        return Math.sqrt(Math.pow(x - aimPosX, 2) + Math.pow(y - aimPosY, 2));
     }
 
     public void startDrive(double forward, double lateral, double turn){

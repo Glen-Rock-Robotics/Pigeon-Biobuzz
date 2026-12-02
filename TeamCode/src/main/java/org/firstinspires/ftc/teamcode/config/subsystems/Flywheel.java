@@ -36,29 +36,46 @@ public class Flywheel {
     };
     public static final Interpolation2D velocityInterpolation = new BilinearInterpolation(xs, ys, velocities);
 
-    public static double getFlyWheelSpeed(double distance){
-        double [][] table = {
-                {0, 1200.0},
-                {20, 1400.0},
-                {40, 1600.0},
-                {60, 1800.0},
-                {100000, 1800.0}
-        };
-        for(int i=0; i < table.length - 1; i++){
-            double x1 = table[i][0];
-            double y1 = table[i][1];
 
-            double x2 = table[i+1][0];
-            double y2 = table[i+1][1];
+    public static double velocityTransfer = 1; //make lower if undershooting, make higher if overshooting!
 
-            if(distance >= x1 && distance <= x2){
-                return y1 + (distance -x1) * (y2 - y1)/(x2-x1);
-            }
+// Calculates theoretical flywheel RPM from horizontal distance.
+// Distance is measured in inches from the ball's launch COM to the target.
+
+    public double calculateRPM(double distance) {
+
+        // Constants (all imperial units)
+        double g = 386.09;                  // Gravity (in/s^2)
+        double angle = Math.toRadians(60);  // 30 degrees from vertical
+        double deltaY = 44;                 // Target COM displacement (in)
+
+        // 72 mm flywheel converted to inches
+        double radius = 72.0 / 25.4 / 2.0;
+
+        // Check for physically impossible trajectories
+        double denominator =
+                2 * Math.pow(Math.cos(angle), 2) *
+                        (distance * Math.tan(angle) - deltaY);
+
+        if (distance <= 0 || denominator <= 0 ||
+                velocityTransfer <= 0) {
+            return Double.NaN;
         }
-        return -1;
 
+        // Calculate required ball launch velocity (in/s)
+        double velocity = Math.sqrt(
+                (g * Math.pow(distance, 2)) / denominator
+        );
 
+        // Convert required ball velocity into flywheel RPM.
+        // k = ball velocity / flywheel surface velocity.
+        double rpm =
+                (velocity * 60) /
+                        (2 * Math.PI * radius * velocityTransfer);
+
+        return rpm;
     }
+
 
 
 
