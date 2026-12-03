@@ -24,12 +24,14 @@ public class Intake {
         blocker = hardwareMap.get(Servo.class, "stopperServo");
         flowerLeft = hardwareMap.get(Servo.class, "flowerServoLeft");
         flowerRight = hardwareMap.get(Servo.class, "flowerServo");
+        flowerRight.setDirection(Servo.Direction.REVERSE);
     }
+
 
     public void flowerCustom(double servoPos){
         ///TODO: change servos or something because they are travelling in opposite directions
         flowerLeft.setPosition(servoPos);
-        //flowerRight.setPosition(servoPos);
+        flowerRight.setPosition(servoPos);
     }
 
     public void flowerZero(double servoPos){
