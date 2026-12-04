@@ -4,6 +4,7 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -42,7 +43,10 @@ public class twoTipNew extends CommandOpMode {
                                 instant(() -> robot.flywheel.setTarget(1600)),
                                 instant(robot.flywheel::activate)
                         ),
-                        waitMs(1000),
+                        race(
+                                waitMs(1000),
+                                waitUntil(() -> robot.flywheel.atTarget())
+                        ),
                         parallel(
                                 instant(robot.intake::unblock),
                                 robot.intake.start()
@@ -51,10 +55,16 @@ public class twoTipNew extends CommandOpMode {
                         robot.unshoot(),
                         robot.intake.start(),
                         follow(robot.drivetrain.follower, aligningFour()),
-                        follow(robot.drivetrain.follower, intakeFour()).until(() -> robot.drivetrain.follower.completion() > 0.91),
+                        race(
+                                follow(robot.drivetrain.follower, intakeFour()),
+                                waitMs(2000)
+                        ),
                         waitMs(1000),
                         follow(robot.drivetrain.follower, goBackFour()),
-                        follow(robot.drivetrain.follower, intakeFour()).until(() -> robot.drivetrain.follower.completion() > 0.91),
+                        race(
+                                follow(robot.drivetrain.follower, intakeFour()),
+                                waitMs(2000)
+                        ),
                         waitMs(1000),
                         follow(robot.drivetrain.follower, goBackFour()),
                         robot.intake.stop(),
@@ -66,7 +76,10 @@ public class twoTipNew extends CommandOpMode {
                                 )
 
                         ),
-                        waitMs(1000),
+                        race(
+                                waitMs(1000),
+                                waitUntil(() -> robot.flywheel.atTarget())
+                        ),
                         parallel(
                                 instant(robot.intake::unblock),
                                 robot.intake.start()
@@ -76,16 +89,12 @@ public class twoTipNew extends CommandOpMode {
                         robot.unshoot(),
                         instant(() -> robot.intake.start()),
                         follow(robot.drivetrain.follower, intakeFlower1()),
-                        ///upper
                         instant(robot.flywheel::activate),
-                        follow(robot.drivetrain.follower, shootFlower1()).with(
-                                waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
-                                        robot.intake.start()
-                                )
-
-
-                        ).until(() -> robot.drivetrain.follower.completion() > .8),
-                        waitMs(1000),
+                        follow(robot.drivetrain.follower, shootFlower1()),
+                        race(
+                                waitMs(1000),
+                                waitUntil(() -> robot.flywheel.atTarget())
+                        ),
                         parallel(
                                 instant(robot.intake::unblock),
                                 robot.intake.start()
@@ -95,7 +104,7 @@ public class twoTipNew extends CommandOpMode {
                         follow(robot.drivetrain.follower, getReadyFlower2()),
                         robot.intake.start(),
                         instant(() -> robot.intake.flower()),
-                        follow(robot.drivetrain.follower, intakeFlower2()), ///upper
+                        follow(robot.drivetrain.follower, intakeFlower2()),
                         waitMs(1500),
                         follow(robot.drivetrain.follower, getReadyToPush()),
                         instant(() -> robot.intake.unflower()),
@@ -112,7 +121,10 @@ public class twoTipNew extends CommandOpMode {
                                 )
 
                         ),//.until(() -> robot.drivetrain.follower.completion() > .8),
-                        waitMs(1000),
+                        race(
+                                waitMs(1000),
+                                waitUntil(() -> robot.flywheel.atTarget())
+                        ),
                         parallel(
                                 instant(robot.intake::unblock),
                                 robot.intake.start()
