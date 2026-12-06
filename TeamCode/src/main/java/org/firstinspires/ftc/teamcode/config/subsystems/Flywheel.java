@@ -118,7 +118,8 @@ public class Flywheel {
     }
 
     public boolean atTarget() {
-        return getVelocity() > getTarget() - 20;
+        //tolerance may be tight at 10? not sure
+        return getVelocity() > getTarget() - 10;
     }
 
     public double getVelocity() {

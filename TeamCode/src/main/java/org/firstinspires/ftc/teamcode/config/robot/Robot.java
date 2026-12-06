@@ -6,12 +6,15 @@ package org.firstinspires.ftc.teamcode.config.robot;
 import static com.pedropathing.ivy.commands.Commands.conditional;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -31,6 +34,7 @@ public class Robot {
     public final Drivetrain drivetrain;
     public final Intake intake;
     public final Flywheel flywheel;
+    public final Sensors sensors;
     //public final Follower follower;
 
     private final List<LynxModule> hubs;
@@ -49,6 +53,8 @@ public class Robot {
         //follower = Constants.create(hardwareMap);
 
         drivetrain = new Drivetrain(hardwareMap);
+
+        sensors = new Sensors(hardwareMap);
 
         hubs = hardwareMap.getAll(LynxModule.class);
         for (LynxModule hub : hubs) {
@@ -77,13 +83,26 @@ public class Robot {
 //                ).unless(() -> !flywheel.atTarget())
 //        );
 
+//        return sequential(
+//                instant(flywheel::activate),
+//                waitMs(300), //TODO: tune waiting time
+//                parallel(
+//                        instant(intake::unblock),
+//                        instant(intake::start)
+//                )
+//        );
+
         return sequential(
-                instant(flywheel::activate),
-                waitMs(300), //TODO: tune waiting time
+                race(
+                        waitMs(1000),
+                        waitUntil(() -> flywheel.atTarget())
+                ),
                 parallel(
                         instant(intake::unblock),
-                        instant(intake::start)
-                )
+                        intake.start()
+                ),
+                waitMs(1500),
+                unshoot()
         );
     }
 

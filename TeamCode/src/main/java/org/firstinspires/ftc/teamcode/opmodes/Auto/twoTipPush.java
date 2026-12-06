@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.opmodes.Auto;
 
+import static com.pedropathing.ivy.commands.Commands.conditional;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -12,11 +14,12 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.config.CommandOpMode;
 import org.firstinspires.ftc.teamcode.config.robot.Robot;
+import org.firstinspires.ftc.teamcode.config.subsystems.Sensors;
 
-import static org.firstinspires.ftc.teamcode.config.paths.hive2TipComfy.*;
+import static org.firstinspires.ftc.teamcode.config.paths.hive2Tip.*;
 
-@Autonomous
-public class twoTipOld extends CommandOpMode {
+@Autonomous(name="Two Tip Push")
+public class twoTipPush extends CommandOpMode {
     Robot robot;
 
     @Override
@@ -42,61 +45,68 @@ public class twoTipOld extends CommandOpMode {
                                 instant(() -> robot.flywheel.setTarget(1600)),
                                 instant(robot.flywheel::activate)
                         ),
-                        waitMs(500),
+                        race(
+                                waitMs(1000),
+                                waitUntil(() -> robot.flywheel.atTarget())
+                        ),
                         parallel(
                                 instant(robot.intake::unblock),
                                 robot.intake.start()
                         ),
-                        waitMs(1500),
+                        waitMs(1000),
                         robot.unshoot(),
                         robot.intake.start(),
                         follow(robot.drivetrain.follower, aligningFour()),
-                        follow(robot.drivetrain.follower, intakingFour()).until(() -> robot.drivetrain.follower.completion() > 0.91),
-                        follow(robot.drivetrain.follower, backingUp()),
-                        follow(robot.drivetrain.follower, reIntakingFour()).until(() -> robot.drivetrain.follower.completion() > 0.91),
-                        follow(robot.drivetrain.follower, backingUp()),
-                        follow(robot.drivetrain.follower, reIntakingFour()).until(() -> robot.drivetrain.follower.completion() > 0.91),
-                        //insert timeout and refresh path to move back and forth
+                        race(
+                                follow(robot.drivetrain.follower, intakeFour()),
+                                waitMs(2000)
+                        ),
                         waitMs(1000),
+                        follow(robot.drivetrain.follower, goBackFour()),
+                        race(
+                                follow(robot.drivetrain.follower, intakeFour()),
+                                waitMs(2000)
+                        ),
+                        waitMs(1000),
+                        follow(robot.drivetrain.follower, goBackFour()),
                         robot.intake.stop(),
+                        follow(robot.drivetrain.follower, shootFour()),
                         instant(() -> robot.flywheel.setTarget(1550)),
-                        follow(robot.drivetrain.follower, shootingFour()).with(
+
+                        conditional(
+                                ///TODO: double check condition
+                                () -> (robot.sensors.getAprilTag() == Sensors.AprilTag.RED_AUDIENCE) || (robot.sensors.getAprilTag() == Sensors.AprilTag.BLUE_FIELD),
+                                sequential(
+                                        robot.shoot()
+                                ),
+                                waitMs(10)
+                        ),
+
+                        follow(robot.drivetrain.follower, getReadyFlower1()).with(
                                 waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
                                         instant(robot.flywheel::activate)
                                 )
 
                         ),
-                        parallel(
-                                instant(robot.intake::unblock),
-                                robot.intake.start()
-                        ),
-                        waitMs(1000),
-                        robot.unshoot(),
+
                         instant(() -> robot.intake.flower()),
-                        waitMs(1500),
-                        follow(robot.drivetrain.follower, intakingFlower1()).with(
-                                waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
-                                        robot.intake.start()
-                                )
+                        robot.shoot(),
 
-
-                        ).until(() -> robot.drivetrain.follower.completion() > .8),
-                        instant(() -> robot.intake.upperflower()), ///upper
+                        instant(() -> robot.intake.start()),
+                        follow(robot.drivetrain.follower, intakeFlower1()),
                         instant(robot.flywheel::activate),
-                        waitMs(1000),
-                        parallel(
-                                instant(robot.intake::unblock),
-                                robot.intake.start()
-                        ),
-                        waitMs(1500),
-                        robot.unshoot(),
-                        follow(robot.drivetrain.follower, aligningFlower2()),
+                        follow(robot.drivetrain.follower, shootFlower1()),
+                        robot.shoot(),
+                        follow(robot.drivetrain.follower, getReadyFlower2()),
                         robot.intake.start(),
-                        follow(robot.drivetrain.follower, intakingFlower2()),
-                        instant(() -> robot.intake.upperflower()), ///upper
+                        instant(() -> robot.intake.flower()),
+                        follow(robot.drivetrain.follower, intakeFlower2()),
                         waitMs(1500),
+                        follow(robot.drivetrain.follower, getReadyToPush()),
+                        instant(() -> robot.intake.unflower()),
+                        follow(robot.drivetrain.follower, pushing()),
                         //robot.intake.stop(),
-                        follow(robot.drivetrain.follower, shootingFlower2()).with(
+                        follow(robot.drivetrain.follower, shootFlower2()).with(
                                 parallel(
                                         waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
                                                 parallel(
@@ -106,15 +116,13 @@ public class twoTipOld extends CommandOpMode {
                                         )
                                 )
 
-                        ).until(() -> robot.drivetrain.follower.completion() > .8),
-                        instant(robot.intake::unblock),
-                        robot.intake.start(),
-                        waitMs(2000),
-                        follow(robot.drivetrain.follower, finale()).with(
+                        ),//.until(() -> robot.drivetrain.follower.completion() > .8),
+                        robot.shoot(),
+                        follow(robot.drivetrain.follower, parking()).with(
                                 robot.unshoot())
 
 
-        ));
+                ));
     }
 
     @Override
