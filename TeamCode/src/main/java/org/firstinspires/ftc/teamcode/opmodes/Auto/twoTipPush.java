@@ -22,11 +22,14 @@ import static org.firstinspires.ftc.teamcode.config.paths.hive2Tip.*;
 public class twoTipPush extends CommandOpMode {
     Robot robot;
 
+    boolean startTwoTip = false;
+
     @Override
     public void init() {
         robot = new Robot(hardwareMap);
         robot.drivetrain.follower.setPose(startPose);
         robot.drivetrain.follower.update();
+
 
         //multipleTelemetry = new MultipleTelemetry(FtcDashboard.getInstance().getTelemetry(), telemetry);
         robot.intake.block();
@@ -79,7 +82,10 @@ public class twoTipPush extends CommandOpMode {
                                 sequential(
                                         robot.shoot()
                                 ),
-                                waitMs(10)
+                                sequential(
+                                        waitMs(10),
+                                        instant(() -> startTwoTip = true)
+                                )
                         ),
 
                         follow(robot.drivetrain.follower, getReadyFlower1()).with(
@@ -90,7 +96,15 @@ public class twoTipPush extends CommandOpMode {
                         ),
 
                         instant(() -> robot.intake.flower()),
-                        robot.shoot(),
+                        conditional(
+                                () -> (startTwoTip),
+                                sequential(
+                                        robot.shoot()
+                                ),
+                                sequential(
+                                        waitMs(10)
+                                )
+                        ),
 
                         instant(() -> robot.intake.start()),
                         follow(robot.drivetrain.follower, intakeFlower1()),
