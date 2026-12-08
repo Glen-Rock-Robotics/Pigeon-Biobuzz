@@ -29,6 +29,7 @@ public class twoTipPush extends CommandOpMode {
         robot = new Robot(hardwareMap);
         robot.drivetrain.follower.setPose(startPose);
         robot.drivetrain.follower.update();
+        robot.sensors.llOn();
 
 
         //multipleTelemetry = new MultipleTelemetry(FtcDashboard.getInstance().getTelemetry(), telemetry);
@@ -46,7 +47,8 @@ public class twoTipPush extends CommandOpMode {
                         parallel(
                                 //follow(robot.drivetrain.follower, shootingPreloads()).with(),
                                 instant(() -> robot.flywheel.setTarget(1600)),
-                                instant(robot.flywheel::activate)
+                                instant(robot.flywheel::activate),
+                                follow(robot.drivetrain.follower, ready())
                         ),
                         race(
                                 waitMs(1000),
@@ -56,19 +58,19 @@ public class twoTipPush extends CommandOpMode {
                                 instant(robot.intake::unblock),
                                 robot.intake.start()
                         ),
-                        waitMs(1000),
+                        waitMs(1200),
                         robot.unshoot(),
                         robot.intake.start(),
                         follow(robot.drivetrain.follower, aligningFour()),
                         race(
                                 follow(robot.drivetrain.follower, intakeFour()),
-                                waitMs(2000)
+                                waitMs(1000)
                         ),
                         waitMs(1000),
                         follow(robot.drivetrain.follower, goBackFour()),
                         race(
                                 follow(robot.drivetrain.follower, intakeFour()),
-                                waitMs(2000)
+                                waitMs(1000)
                         ),
                         waitMs(1000),
                         follow(robot.drivetrain.follower, goBackFour()),
@@ -83,7 +85,7 @@ public class twoTipPush extends CommandOpMode {
                                         robot.shoot()
                                 ),
                                 sequential(
-                                        waitMs(10),
+                                        //waitMs(10),
                                         instant(() -> startTwoTip = true)
                                 )
                         ),

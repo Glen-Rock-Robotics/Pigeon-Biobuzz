@@ -21,7 +21,7 @@ public class Sensors {
     public Sensors(HardwareMap hardwareMap){
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.setPollRateHz(100); // This sets how often we ask Limelight for data (100 times per second)
-        limelight.pipelineSwitch(1); // pipleline 1 is our AprilTags pipeline
+        limelight.pipelineSwitch(0); // pipleline 0 is our AprilTags pipeline
     }
 
     public void llOn(){

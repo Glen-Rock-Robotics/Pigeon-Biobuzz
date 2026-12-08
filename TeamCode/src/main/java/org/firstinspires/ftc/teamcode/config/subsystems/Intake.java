@@ -6,13 +6,14 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.CommandBuilder;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Disabled
 public class Intake {
 
-    private DcMotor intake;
+    private DcMotorEx intake;
     private Servo flowerLeft, flowerRight;
     public Servo blocker;
 
@@ -20,7 +21,9 @@ public class Intake {
     public boolean flowerEngaged = false;
 
     public Intake(HardwareMap hardwareMap) {
-        intake = hardwareMap.get(DcMotor.class, "intake");
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
+        intake.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         blocker = hardwareMap.get(Servo.class, "stopperServo");
         flowerLeft = hardwareMap.get(Servo.class, "flowerServoLeft");
         flowerRight = hardwareMap.get(Servo.class, "flowerServo");
@@ -53,7 +56,8 @@ public class Intake {
     }
 
     public Command start(){
-        return instant(() -> intake.setPower(1));
+        //return instant(() -> intake.setPower(1));
+        return instant(() -> intake.setVelocity(2000));
     }
 
     public Command stop(){

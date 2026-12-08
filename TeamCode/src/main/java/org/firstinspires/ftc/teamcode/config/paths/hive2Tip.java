@@ -11,7 +11,9 @@ import com.pedropathing.paths.interpolator.Interpolator;
 public class hive2Tip {
     public static final PoseFactory poseFactory = PoseFactory.degrees();
 
-    public static final Pose startPose = poseFactory.of(58.5, 8.5, 270);
+    public static final Pose startPose = poseFactory.of(54, 8.5, 270);
+
+    public static final Pose shootPreloads = poseFactory.of(58.5, 8.5, 270);
     public static final Pose getReadyFour = poseFactory.of(7.5, 20, 270);
     public static final Pose intakeFour = poseFactory.of(7.5, 9, 270);
     public static final Pose shootFour = poseFactory.of(58, 14, 270);
@@ -29,8 +31,12 @@ public class hive2Tip {
     public static final Pose point14Control2 = poseFactory.of(29.3936, 129.8374, 0);
     public static final Pose park = poseFactory.of(12, 125, 180);
 
+    public static Path ready() {
+        return Paths.line(startPose, shootPreloads).linear(startPose, shootPreloads);
+    }
+
     public static Path aligningFour() {
-        return Paths.line(startPose, getReadyFour).linear(startPose, getReadyFour);
+        return Paths.line(shootPreloads, getReadyFour).linear(shootPreloads, getReadyFour);
     }
 
     public static Path intakeFour() {
