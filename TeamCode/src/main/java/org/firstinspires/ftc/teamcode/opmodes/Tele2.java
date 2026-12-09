@@ -170,7 +170,6 @@ public class Tele2 extends CommandOpMode {
             robot.flywheel.forPose(robot.drivetrain.follower.pose(), new Pose(58, 60));
         }
 
-        telemetry.addData("speed", robot.drivetrain.follower.velocity().linSpeed());
 
     }
 

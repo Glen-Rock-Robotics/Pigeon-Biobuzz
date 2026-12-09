@@ -101,13 +101,19 @@ public class Flywheel {
 
 
     public void forPose(Pose current, Pose target/*, boolean close*/) {
-//        xDistance = Math.abs(target.x()-current.x());
-//        yDistance = Math.abs(target.y()-current.y());
+        ///TODO: check if logic is correct
+        xDistance = current.x();//Math.abs(target.x()-current.x());
+        if(current.y() >= 72){
+            yDistance = Math.abs(current.y() - 141.5);
+        }else{
+            yDistance = current.y();
+        }
+        //yDistance = //Math.abs(target.y()-current.y());
+
 
         //if (close)
-        setTarget(velocityInterpolation.interpolate(current.x(), current.y()));
 
-            //setTarget(velocityInterpolation.interpolate(xDistance, yDistance));
+            setTarget(velocityInterpolation.interpolate(xDistance, yDistance));
         //else
         //    setTarget(1550);
     }

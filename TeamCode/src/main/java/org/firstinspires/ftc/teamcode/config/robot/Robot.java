@@ -74,24 +74,6 @@ public class Robot {
 
     ///COMMANDS START HERE
     public Command shoot(){
-        //only shoots when flywheel is at the target speed
-//        return parallel(
-//            instant(flywheel::activate),
-//                parallel(
-//                        intake.unblock(),
-//                        intake.start()
-//                ).unless(() -> !flywheel.atTarget())
-//        );
-
-//        return sequential(
-//                instant(flywheel::activate),
-//                waitMs(300), //TODO: tune waiting time
-//                parallel(
-//                        instant(intake::unblock),
-//                        instant(intake::start)
-//                )
-//        );
-
         return sequential(
                 race(
                         waitMs(1000),
@@ -102,6 +84,20 @@ public class Robot {
                         intake.start()
                 ),
                 waitMs(2000),
+                unshoot()
+        );
+    }
+    public Command shoot(int waitTime){
+        return sequential(
+                race(
+                        waitMs(1000),
+                        waitUntil(() -> flywheel.atTarget())
+                ),
+                parallel(
+                        instant(intake::unblock),
+                        intake.start()
+                ),
+                waitMs(waitTime),
                 unshoot()
         );
     }

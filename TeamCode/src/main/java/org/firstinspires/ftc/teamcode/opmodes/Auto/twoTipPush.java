@@ -38,13 +38,6 @@ public class twoTipPush extends CommandOpMode {
         robot.intake.block();
 
         schedule(
-//                Commands.infinite(robot::periodic),
-//                Commands.infinite(() -> {
-
-//                    telemetry.addData("Shooter Velocity: ", robot.flywheel.getVelocity());
-//                    telemetry.addData("Shooter Target", robot.flywheel.getTarget());
-//                    telemetry.update();
-//                }),
                 sequential(
                         instant(() -> robot.flywheel.setTarget(1600)),
                         instant(robot.flywheel::activate),
@@ -82,17 +75,26 @@ public class twoTipPush extends CommandOpMode {
                         follow(robot.drivetrain.follower, shootFour()),
                         instant(() -> robot.flywheel.setTarget(1550)),
 
+                        ///if onefailed is on (as set by the beginning init loop), then skip and just do assurance shots
                         conditional(
-                                ///TODO: double check condition
-                                () -> (robot.sensors.getAprilTag() == Sensors.AprilTag.RED_AUDIENCE) || (robot.sensors.getAprilTag() == Sensors.AprilTag.BLUE_FIELD),
-                                sequential(
-                                        instant(() -> oneFailed = true)
+                                () -> oneFailed,
+                                race(
+                                        sequential(
+                                                waitUntil(() -> (robot.sensors.getAprilTag() == Sensors.AprilTag.RED_AUDIENCE) || (robot.sensors.getAprilTag() == Sensors.AprilTag.BLUE_FIELD)),
+                                                instant(() -> oneFailed = true)
+                                        ),
+                                        ///TODO: tune wait time
+                                        sequential(
+                                                waitMs(500),
+                                                instant(() -> oneFailed = false)
+                                        )
+
                                 ),
-                                sequential(
-                                        //waitMs(10),
-                                        instant(() -> oneFailed = false)
-                                )
+                                waitMs(10)
                         ),
+
+
+
                         conditional(
                                 () -> (oneFailed),
                                 sequential(
@@ -180,8 +182,11 @@ public class twoTipPush extends CommandOpMode {
     @Override
     public void init_loop() {
         if (gamepad1.xWasPressed()) {
+            oneFailed = !oneFailed;
         }
-
+        telemetry.addData("apriltag?", robot.sensors.getAprilTag());
+        telemetry.addData("assume first failed?", oneFailed);
+        telemetry.update();
     }
 
     @Override
