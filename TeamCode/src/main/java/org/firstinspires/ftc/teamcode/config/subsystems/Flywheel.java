@@ -36,6 +36,7 @@ public class Flywheel {
             {1605, 1635, 1775},
             {1665, 1690, 1840},
             {1720, 1750, 1710},
+            {1720, 1750, 1710}
     };
     public static final Interpolation2D velocityInterpolation = new BilinearInterpolation(xs, ys, velocities);
 
@@ -100,11 +101,13 @@ public class Flywheel {
 
 
     public void forPose(Pose current, Pose target/*, boolean close*/) {
-        xDistance = Math.abs(target.x()-current.x());
-        yDistance = Math.abs(target.y()-current.y());
+//        xDistance = Math.abs(target.x()-current.x());
+//        yDistance = Math.abs(target.y()-current.y());
 
         //if (close)
-            setTarget(velocityInterpolation.interpolate(xDistance, yDistance));
+        setTarget(velocityInterpolation.interpolate(current.x(), current.y()));
+
+            //setTarget(velocityInterpolation.interpolate(xDistance, yDistance));
         //else
         //    setTarget(1550);
     }
