@@ -47,7 +47,23 @@ public class Drivetrain {
         return Math.signum(raw) * Math.pow(raw, 2);
     }
 
-
+    /*
+    public void movingAutoAlign(){
+        DrivePowers powers = ManualDrive.headingLock(
+                follower,
+                Constants.foresightConfig.headingFeedback.get(),
+                new DrivePowers(
+                        -gamepad1.left_stick_y,
+                        -gamepad1.left_stick_x,
+                        -gamepad1.right_stick_x
+                ),
+                autoAlign(),
+                Constants.foresightConfig.headingBrakeCoefficients.get().x(),
+                Constants.foresightConfig.headingBrakeCoefficients.get().y(),
+                0.5
+        );
+        follower.manual(powers);
+    }*/
 
     public double autoAlign() {
 

@@ -24,8 +24,7 @@ public class lltest extends LinearOpMode {
         limelight.setPollRateHz(100); // This sets how often we ask Limelight for data (100 times per second)
         //limelight.start(); // This tells Limelight to start looking!
 
-        limelight.pipelineSwitch(1); // pipleline 1 is our AprilTags pipeline
-
+        limelight.pipelineSwitch(0); // pipleline 1 is our AprilTags pipeline
 //        LLResult result = limelight.getLatestResult();
 //
 //        List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults(); // fiducials are special markers (like AprilTags)

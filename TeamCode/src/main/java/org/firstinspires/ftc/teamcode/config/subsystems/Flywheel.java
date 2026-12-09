@@ -25,14 +25,17 @@ public class Flywheel {
     //Tune P. Send a ball through the launcher and increase P until it doesn't overshoot past the target velocity in the recovery phase. Keep increasing though because unless you see overshoot you're fine.
 
 
-    private static final double[] xs = {0, 15, 30, 45, 60};
-    private static final double[] ys = {34, 44, 54};
+    private static final double[] xs = {15, 30, 45, 60, 75, 90, 105, 120};
+    private static final double[] ys = {8.5, 13.5, 18.5};
     private static final double[][] velocities = {
-            {1510, 1550, 1590},
-            {1550, 1560, 1600},
-            {1590, 1610, 1620},
-            {1620, 1640, 1670},
-            {1720, 1740, 1760},
+            ///TODO: tune 13.5 and 18.5
+            {1650, 1690, 1720},
+            {1640, 1680, 1710},
+            {1625, 1655, 1795},
+            {1590, 1620, 1760},
+            {1605, 1635, 1775},
+            {1665, 1690, 1840},
+            {1720, 1750, 1710},
     };
     public static final Interpolation2D velocityInterpolation = new BilinearInterpolation(xs, ys, velocities);
 

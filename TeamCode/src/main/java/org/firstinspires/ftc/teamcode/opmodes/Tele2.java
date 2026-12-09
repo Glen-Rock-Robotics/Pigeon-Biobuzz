@@ -6,10 +6,17 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
+
+import com.pedropathing.drivetrain.DrivePowers;
+import org.firstinspires.ftc.teamcode.config.subsystems.Drivetrain;
+
+import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.config.CommandOpMode;
+import org.firstinspires.ftc.teamcode.config.pedro.Constants;
 import org.firstinspires.ftc.teamcode.config.robot.Robot;
 import org.firstinspires.ftc.teamcode.config.subsystems.Flywheel;
 
@@ -82,12 +89,32 @@ public class Tele2 extends CommandOpMode {
 
 
         //aim and shoot
-        if(gamepad2.rightBumperWasPressed()){
-            robot.drivetrain.follower.stop();
-            hold(robot.drivetrain.follower, new Pose(robot.drivetrain.follower.pose().x(), robot.drivetrain.follower.pose().y(), robot.drivetrain.headingTargetRadians)).schedule();
-            robot.flywheel.activate();
+        if(gamepad2.rightBumperWasPressed() || gamepad2.rightTriggerWasPressed()){
+            if(gamepad2.rightBumperWasPressed()) {
+                robot.drivetrain.follower.stop();
+                hold(robot.drivetrain.follower, new Pose(robot.drivetrain.follower.pose().x(), robot.drivetrain.follower.pose().y(), robot.drivetrain.headingTargetRadians)).schedule();
+                robot.flywheel.activate();
+            }
 
-        }else if(!gamepad2.right_bumper){
+            if(gamepad2.rightTriggerWasPressed()){
+                DrivePowers powers = ManualDrive.headingLock(
+                        robot.drivetrain.follower,
+                        Constants.foresightConfig.headingFeedback.get(),
+                        new DrivePowers(
+                                -gamepad1.left_stick_y,
+                                -gamepad1.left_stick_x,
+                                -gamepad1.right_stick_x
+                        ),
+                        robot.drivetrain.headingTargetRadians,
+                        Constants.foresightConfig.headingBrakeCoefficients.get().x(),
+                        Constants.foresightConfig.headingBrakeCoefficients.get().y(),
+                        0.5
+                );
+                robot.drivetrain.follower.manual(powers);
+                robot.flywheel.activate();
+            }
+
+        }else{
             robot.drivetrain.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         }
 

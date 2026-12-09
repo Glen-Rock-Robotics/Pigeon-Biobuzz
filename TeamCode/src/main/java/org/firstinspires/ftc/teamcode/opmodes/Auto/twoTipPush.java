@@ -8,6 +8,8 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static com.pedropathing.ivy.pedro.PedroCommands.hold;
+
 
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -22,7 +24,7 @@ import static org.firstinspires.ftc.teamcode.config.paths.hive2Tip.*;
 public class twoTipPush extends CommandOpMode {
     Robot robot;
 
-    boolean startTwoTip = false;
+    boolean oneFailed = false;
 
     @Override
     public void init() {
@@ -44,10 +46,11 @@ public class twoTipPush extends CommandOpMode {
 //                    telemetry.update();
 //                }),
                 sequential(
+                        instant(() -> robot.flywheel.setTarget(1600)),
+                        instant(robot.flywheel::activate),
                         parallel(
                                 //follow(robot.drivetrain.follower, shootingPreloads()).with(),
-                                instant(() -> robot.flywheel.setTarget(1600)),
-                                instant(robot.flywheel::activate),
+
                                 follow(robot.drivetrain.follower, ready())
                         ),
                         race(
@@ -66,13 +69,14 @@ public class twoTipPush extends CommandOpMode {
                                 follow(robot.drivetrain.follower, intakeFour()),
                                 waitMs(1000)
                         ),
-                        waitMs(1000),
+                        waitMs(500),
                         follow(robot.drivetrain.follower, goBackFour()),
+                        waitMs(500),
                         race(
                                 follow(robot.drivetrain.follower, intakeFour()),
                                 waitMs(1000)
                         ),
-                        waitMs(1000),
+                        waitMs(500),
                         follow(robot.drivetrain.follower, goBackFour()),
                         robot.intake.stop(),
                         follow(robot.drivetrain.follower, shootFour()),
@@ -82,46 +86,78 @@ public class twoTipPush extends CommandOpMode {
                                 ///TODO: double check condition
                                 () -> (robot.sensors.getAprilTag() == Sensors.AprilTag.RED_AUDIENCE) || (robot.sensors.getAprilTag() == Sensors.AprilTag.BLUE_FIELD),
                                 sequential(
-                                        robot.shoot()
+                                        instant(() -> oneFailed = true)
                                 ),
                                 sequential(
                                         //waitMs(10),
-                                        instant(() -> startTwoTip = true)
+                                        instant(() -> oneFailed = false)
                                 )
                         ),
-
+                        conditional(
+                                () -> (oneFailed),
+                                sequential(
+                                        instant(robot.flywheel::activate),
+                                        robot.shoot()
+                                        ),
+                                waitMs(10)
+                        ),
                         follow(robot.drivetrain.follower, getReadyFlower1()).with(
                                 waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
                                         instant(robot.flywheel::activate)
                                 )
 
                         ),
-
-                        instant(() -> robot.intake.flower()),
                         conditional(
-                                () -> (startTwoTip),
-                                sequential(
-                                        robot.shoot()
-                                ),
+                                () -> (oneFailed),
                                 sequential(
                                         waitMs(10)
+                                ),
+                                sequential(
+                                        robot.shoot()
                                 )
                         ),
 
                         instant(() -> robot.intake.start()),
-                        follow(robot.drivetrain.follower, intakeFlower1()),
+                        parallel(
+                            race(
+                                follow(robot.drivetrain.follower, intakeFlower1()),
+                                waitMs(3000)
+                            ),
+                            sequential(
+                                    waitMs(500),
+                                    instant(() -> robot.intake.flower())
+                            )
+                        ),
+                        waitMs(2000),
                         instant(robot.flywheel::activate),
-                        follow(robot.drivetrain.follower, shootFlower1()),
+                        parallel(
+                                sequential(
+                                        waitMs(500),
+                                        instant(() -> robot.intake.unflower())
+                                ),
+                            follow(robot.drivetrain.follower, shootFlower1())
+                        ),
                         robot.shoot(),
-                        follow(robot.drivetrain.follower, getReadyFlower2()),
+                        parallel(
+                                follow(robot.drivetrain.follower, getReadyFlower2()),
+                                sequential(
+                                        waitMs(1000),
+                                        instant(() -> robot.intake.flower())
+                                )
+                        ),
                         robot.intake.start(),
-                        instant(() -> robot.intake.flower()),
                         follow(robot.drivetrain.follower, intakeFlower2()),
                         waitMs(1500),
-                        follow(robot.drivetrain.follower, getReadyToPush()),
-                        instant(() -> robot.intake.unflower()),
+                        parallel(
+                                sequential(
+                                        waitMs(500),
+                                        instant(() -> robot.intake.unflower())
+                                ),
+                                follow(robot.drivetrain.follower, getReadyToPush())
+                        ),
                         follow(robot.drivetrain.follower, pushing()),
                         //robot.intake.stop(),
+                        follow(robot.drivetrain.follower, readyShootFlower2()),
                         follow(robot.drivetrain.follower, shootFlower2()).with(
                                 parallel(
                                         waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
@@ -162,7 +198,7 @@ public class twoTipPush extends CommandOpMode {
         telemetry.addData("Shooter Velocity: ", robot.flywheel.getVelocity());
         telemetry.addData("Shooter Target", robot.flywheel.getTarget());
         telemetry.addData("Completeion Mode", robot.drivetrain.follower.completion());
-        telemetry.addData("servo", robot.intake.blocker.getPosition());
+        telemetry.addData("first failed?", oneFailed);
         telemetry.addData("X", robot.drivetrain.follower.pose().x());
         telemetry.addData("Y", robot.drivetrain.follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(robot.drivetrain.follower.pose().heading()));

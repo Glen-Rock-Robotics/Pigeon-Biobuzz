@@ -101,7 +101,7 @@ public class Robot {
                         instant(intake::unblock),
                         intake.start()
                 ),
-                waitMs(1500),
+                waitMs(2000),
                 unshoot()
         );
     }

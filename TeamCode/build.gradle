@@ -12,6 +12,9 @@ buildscript {
 }
 apply plugin: 'com.android.application'
 
+
+apply plugin: 'dev.frozenmilk.sinister.sloth.load'
+
 //
 // build.gradle in TeamCode
 //
@@ -29,7 +32,6 @@ apply from: '../build.common.gradle'
 apply from: '../build.dependencies.gradle'
 
 
-apply plugin: 'dev.frozenmilk.sinister.sloth.load'
 
 
 android {
