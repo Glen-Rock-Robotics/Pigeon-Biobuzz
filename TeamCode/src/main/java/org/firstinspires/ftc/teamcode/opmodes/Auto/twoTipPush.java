@@ -25,6 +25,9 @@ public class twoTipPush extends CommandOpMode {
     Robot robot;
 
     boolean oneFailed = false;
+    boolean twoFailed = false;
+
+    int limelightWaitTime = 500;
 
     @Override
     public void init() {
@@ -85,7 +88,7 @@ public class twoTipPush extends CommandOpMode {
                                         ),
                                         ///TODO: tune wait time
                                         sequential(
-                                                waitMs(500),
+                                                waitMs(limelightWaitTime),
                                                 instant(() -> oneFailed = false)
                                         )
 
@@ -171,9 +174,48 @@ public class twoTipPush extends CommandOpMode {
                                 )
 
                         ),//.until(() -> robot.drivetrain.follower.completion() > .8),
-                        robot.shoot(),
-                        follow(robot.drivetrain.follower, parking()).with(
-                                robot.unshoot())
+                        conditional(
+                                () -> twoFailed,
+                                waitMs(10),
+                                race(
+                                        sequential(
+                                                waitUntil(() -> (robot.sensors.getAprilTag() == Sensors.AprilTag.BLUE_AUDIENCE) || (robot.sensors.getAprilTag() == Sensors.AprilTag.RED_FIELD)),
+                                                instant(() -> twoFailed = true)
+                                        ),
+                                        ///TODO: tune wait time
+                                        sequential(
+                                                waitMs(limelightWaitTime),
+                                                instant(() -> twoFailed = false)
+                                        )
+
+                                )
+                        ),
+
+
+
+                        conditional(
+                                () -> (twoFailed),
+                                sequential(
+                                        instant(robot.flywheel::activate),
+                                        robot.shoot(),
+                                        follow(robot.drivetrain.follower, parking()).with(
+                                                robot.unshoot())
+
+                                ),
+                                sequential(
+                                        follow(robot.drivetrain.follower, makeLastTip()).with(
+                                                waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
+                                                        instant(robot.flywheel::activate)
+                                                )
+
+                                        ),
+                                        robot.shoot(),
+                                        follow(robot.drivetrain.follower, otherParking()).with(
+                                                robot.unshoot())
+
+
+                                )
+                        )
 
 
                 ));
@@ -184,8 +226,13 @@ public class twoTipPush extends CommandOpMode {
         if (gamepad1.xWasPressed()) {
             oneFailed = !oneFailed;
         }
+
+        if(gamepad1.circleWasPressed()){
+            twoFailed = !twoFailed;
+        }
         telemetry.addData("apriltag?", robot.sensors.getAprilTag());
-        telemetry.addData("assume first failed?", oneFailed);
+        telemetry.addData("assume first failed? (corner four needed to tip): ", oneFailed);
+        telemetry.addData("assume second tip failed? (flower #2 is needed to tip): ", twoFailed);
         telemetry.update();
     }
 

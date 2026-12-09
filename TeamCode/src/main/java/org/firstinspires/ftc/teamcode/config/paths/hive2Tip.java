@@ -36,6 +36,9 @@ public class hive2Tip {
     public static final Pose point14Control2 = poseFactory.of(29.3936, 129.8374, 0);
     public static final Pose park = poseFactory.of(12, 125, 180);
 
+    public static final Pose controlPoint2 = poseFactory.of(16, 8, 90);
+    public static final Pose controlPoint3 = poseFactory.of(42, 130, 90);
+
     public static Path ready() {
         return Paths.line(startPose, shootPreloads).linear(startPose, shootPreloads);
     }
@@ -101,8 +104,18 @@ public class hive2Tip {
         return Paths.line(readyShootFlower2, shootFlower2).linear(pushing, shootFlower2);
     }
 
+
     public static Path parking() {
         return Paths.line(shootFlower2, park).tangent();
+    }
+
+
+    public static Path makeLastTip() {
+        return Paths.line(shootFlower2, shootFour).linear(shootFlower2, shootFour, 0.1);
+    }
+
+    public static Path otherParking(){
+        return Paths.curve(shootFour, controlPoint2, controlPoint3, park).constant(shootFour);
     }
 
 }

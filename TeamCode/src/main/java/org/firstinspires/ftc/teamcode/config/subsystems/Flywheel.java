@@ -25,10 +25,11 @@ public class Flywheel {
     //Tune P. Send a ball through the launcher and increase P until it doesn't overshoot past the target velocity in the recovery phase. Keep increasing though because unless you see overshoot you're fine.
 
 
-    private static final double[] xs = {15, 30, 45, 60, 75, 90, 105, 120};
-    private static final double[] ys = {8.5, 13.5, 18.5};
+    private static final double[] xs = {0, 15, 30, 45, 60, 75, 90, 105, 120, 141.5};
+    private static final double[] ys = {8.5, 13.5, 18.5}; //8.5 as first coord is good because robot physically can't go past this point
     private static final double[][] velocities = {
             ///TODO: tune 13.5 and 18.5
+            {1660, 1700, 1730}, //0 coord to ensure robot doesn't error mid match
             {1650, 1690, 1720},
             {1640, 1680, 1710},
             {1625, 1655, 1795},
@@ -36,7 +37,8 @@ public class Flywheel {
             {1605, 1635, 1775},
             {1665, 1690, 1840},
             {1720, 1750, 1710},
-            {1720, 1750, 1710}
+            {1720, 1750, 1710},
+            {1730, 1760, 1720}, //141.5 coord to ensure robot doesn't error mid match
     };
     public static final Interpolation2D velocityInterpolation = new BilinearInterpolation(xs, ys, velocities);
 
