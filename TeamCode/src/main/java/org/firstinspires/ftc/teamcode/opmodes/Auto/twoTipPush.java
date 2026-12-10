@@ -59,20 +59,31 @@ public class twoTipPush extends CommandOpMode {
                                 robot.unshoot()
                         ),
                         race(
-                                follow(robot.drivetrain.follower, intakeFour()),
+                                sequential(
+                                        follow(robot.drivetrain.follower, intakeFour()),
+                                        waitMs(500)
+                                ),
+
                                 waitMs(1000)
                         ),
-                        waitMs(500),
-                        follow(robot.drivetrain.follower, goBackFour()),
+
                         race(
-                                follow(robot.drivetrain.follower, intakeFour()),
+                                follow(robot.drivetrain.follower, goBackFour()),
+                                //tune this?
+                                waitMs(300)
+                        ),
+                        race(
+                                sequential(
+                                        follow(robot.drivetrain.follower, intakeFour()),
+                                        waitMs(500)
+                                ),
+
                                 waitMs(1000)
                         ),
-                        waitMs(500),
                         follow(robot.drivetrain.follower, goBackFour()),
                         robot.intake.stop(),
                         follow(robot.drivetrain.follower, shootFour()),
-                        instant(() -> robot.flywheel.setTarget(1550)),
+                        //instant(() -> robot.flywheel.setTarget(1550)),
 
                         ///if onefailed is on (as set by the beginning init loop), then skip and just do assurance shots
                         conditional(
@@ -103,7 +114,7 @@ public class twoTipPush extends CommandOpMode {
                                 waitMs(10)
                         ),
                         follow(robot.drivetrain.follower, getReadyFlower1()).with(
-                                waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
+                                waitUntil(() -> robot.drivetrain.follower.completion() > .3).then(
                                         instant(robot.flywheel::activate)
                                 )
 
@@ -129,7 +140,6 @@ public class twoTipPush extends CommandOpMode {
                                     instant(() -> robot.intake.flower())
                             )
                         ),
-                        waitMs(1000),
                         instant(robot.flywheel::activate),
                         parallel(
                                 sequential(
@@ -141,8 +151,9 @@ public class twoTipPush extends CommandOpMode {
                         robot.shoot(),
                         parallel(
                                 follow(robot.drivetrain.follower, getReadyFlower2()),
+                                robot.unshoot(),
                                 sequential(
-                                        waitMs(1000),
+                                        waitMs(2100),
                                         instant(() -> robot.intake.flower())
                                 )
                         ),
@@ -161,7 +172,7 @@ public class twoTipPush extends CommandOpMode {
                         follow(robot.drivetrain.follower, readyShootFlower2()),
                         follow(robot.drivetrain.follower, shootFlower2()).with(
                                 parallel(
-                                        waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
+                                        waitUntil(() -> robot.drivetrain.follower.completion() > .4).then(
                                                 parallel(
                                                         instant(robot.flywheel::activate),
                                                         instant(() -> robot.intake.unflower())
