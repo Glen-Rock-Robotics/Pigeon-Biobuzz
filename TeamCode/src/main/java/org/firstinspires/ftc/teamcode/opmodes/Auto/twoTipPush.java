@@ -25,9 +25,6 @@ public class twoTipPush extends CommandOpMode {
     Robot robot;
 
     boolean oneFailed = false;
-    boolean twoFailed = false;
-
-    int limelightWaitTime = 500;
 
     @Override
     public void init() {
@@ -57,17 +54,16 @@ public class twoTipPush extends CommandOpMode {
                                 instant(robot.intake::unblock),
                                 robot.intake.start()
                         ),
-                        waitMs(2000),
-                        robot.unshoot(),
-                        robot.intake.start(),
-                        follow(robot.drivetrain.follower, aligningFour()),
+                        waitMs(1500),
+                        follow(robot.drivetrain.follower, aligningFour()).with(
+                                robot.unshoot()
+                        ),
                         race(
                                 follow(robot.drivetrain.follower, intakeFour()),
                                 waitMs(1000)
                         ),
                         waitMs(500),
                         follow(robot.drivetrain.follower, goBackFour()),
-                        waitMs(500),
                         race(
                                 follow(robot.drivetrain.follower, intakeFour()),
                                 waitMs(1000)
@@ -88,7 +84,7 @@ public class twoTipPush extends CommandOpMode {
                                         ),
                                         ///TODO: tune wait time
                                         sequential(
-                                                waitMs(limelightWaitTime),
+                                                waitMs(500),
                                                 instant(() -> oneFailed = false)
                                         )
 
@@ -126,14 +122,14 @@ public class twoTipPush extends CommandOpMode {
                         parallel(
                             race(
                                 follow(robot.drivetrain.follower, intakeFlower1()),
-                                waitMs(3000)
+                                waitMs(2000)
                             ),
                             sequential(
                                     waitMs(500),
                                     instant(() -> robot.intake.flower())
                             )
                         ),
-                        waitMs(2000),
+                        waitMs(1000),
                         instant(robot.flywheel::activate),
                         parallel(
                                 sequential(
@@ -152,7 +148,7 @@ public class twoTipPush extends CommandOpMode {
                         ),
                         robot.intake.start(),
                         follow(robot.drivetrain.follower, intakeFlower2()),
-                        waitMs(1500),
+                        waitMs(1000),
                         parallel(
                                 sequential(
                                         waitMs(500),
@@ -173,51 +169,10 @@ public class twoTipPush extends CommandOpMode {
                                         )
                                 )
 
-                        ),//.until(() -> robot.drivetrain.follower.completion() > .8),
-                        conditional(
-                                () -> twoFailed,
-                                waitMs(10),
-                                race(
-                                        sequential(
-                                                waitUntil(() -> (robot.sensors.getAprilTag() == Sensors.AprilTag.BLUE_AUDIENCE) || (robot.sensors.getAprilTag() == Sensors.AprilTag.RED_FIELD)),
-                                                instant(() -> twoFailed = true)
-                                        ),
-                                        ///TODO: tune wait time
-                                        sequential(
-                                                waitMs(limelightWaitTime),
-                                                instant(() -> twoFailed = false)
-                                        )
-
-                                )
                         ),
-
-
-
-                        conditional(
-                                () -> (twoFailed),
-                                sequential(
-                                        instant(robot.flywheel::activate),
-                                        robot.shoot(),
-                                        follow(robot.drivetrain.follower, parking()).with(
-                                                robot.unshoot())
-
-                                ),
-                                sequential(
-                                        follow(robot.drivetrain.follower, makeLastTip()).with(
-                                                waitUntil(() -> robot.drivetrain.follower.completion() > .5).then(
-                                                        instant(robot.flywheel::activate)
-                                                )
-
-                                        ),
-                                        robot.shoot(),
-                                        follow(robot.drivetrain.follower, otherParking()).with(
-                                                robot.unshoot())
-
-
-                                )
-                        )
-
-
+                        robot.shoot(),
+                        follow(robot.drivetrain.follower, parking()).with(
+                                robot.unshoot())
                 ));
     }
 
@@ -226,13 +181,8 @@ public class twoTipPush extends CommandOpMode {
         if (gamepad1.xWasPressed()) {
             oneFailed = !oneFailed;
         }
-
-        if(gamepad1.circleWasPressed()){
-            twoFailed = !twoFailed;
-        }
         telemetry.addData("apriltag?", robot.sensors.getAprilTag());
         telemetry.addData("assume first failed? (corner four needed to tip): ", oneFailed);
-        telemetry.addData("assume second tip failed? (flower #2 is needed to tip): ", twoFailed);
         telemetry.update();
     }
 
