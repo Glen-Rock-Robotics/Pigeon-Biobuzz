@@ -10,17 +10,14 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.aligningFour;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.getReadyFlower1;
-import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.getReadyFlower2;
-import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.getReadyToPush;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.goBackFour;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.intakeFlower1;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.intakeFlower2;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.intakeFour;
+import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.park;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.parking;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.pushing;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.ready;
-import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.readyShootFlower2;
-import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.shootFlower1;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.shootFlower2;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.shootFour;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.startPose;
@@ -32,7 +29,7 @@ import org.firstinspires.ftc.teamcode.config.CommandOpMode;
 import org.firstinspires.ftc.teamcode.config.robot.Robot;
 import org.firstinspires.ftc.teamcode.config.subsystems.Sensors;
 
-@Autonomous(name="Two Tip Push Optimized")
+@Autonomous(name="Two Tip Push Optimized YAYAYAYAY!!!!")
 public class twoTipPushOptimized extends CommandOpMode {
     Robot robot;
 
@@ -162,39 +159,32 @@ public class twoTipPushOptimized extends CommandOpMode {
 //                        ),
                         robot.shoot(),
                         parallel(
-                                follow(robot.drivetrain.follower, getReadyFlower2()),
+                                follow(robot.drivetrain.follower, intakeFlower2()),
                                 robot.unshoot(),
                                 sequential(
-                                        waitMs(2100),
-                                        instant(() -> robot.intake.flower())
+                                        waitMs(3000),
+                                        instant(() -> robot.intake.start())
                                 )
                         ),
-                        robot.intake.start(),
-                        follow(robot.drivetrain.follower, intakeFlower2()),
-                        waitMs(1000),
+                        waitMs(2000),
                         parallel(
                                 sequential(
                                         waitMs(500),
                                         instant(() -> robot.intake.unflower())
                                 ),
-                                follow(robot.drivetrain.follower, getReadyToPush())
+                                follow(robot.drivetrain.follower, pushing())
                         ),
-                        follow(robot.drivetrain.follower, pushing()),
                         //robot.intake.stop(),
-                        follow(robot.drivetrain.follower, readyShootFlower2()),
                         follow(robot.drivetrain.follower, shootFlower2()).with(
                                 parallel(
                                         waitUntil(() -> robot.drivetrain.follower.completion() > .4).then(
-                                                parallel(
-                                                        instant(robot.flywheel::activate),
-                                                        instant(() -> robot.intake.unflower())
-                                                )
+                                                        instant(robot.flywheel::activate)
                                         )
                                 )
 
                         ),
                         robot.shoot(),
-                        follow(robot.drivetrain.follower, parking()).with(
+                        follow(robot.drivetrain.follower, park()).with(
                                 robot.unshoot())
                 ));
     }

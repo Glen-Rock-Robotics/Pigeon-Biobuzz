@@ -35,10 +35,10 @@ public class Flywheel {
             {1605, 1560, 1590},
             {1570, 1570, 1570},
             {1570, 1520, 1490},
-            {1585, 1550, 1520},
-            {1645, 1620, 1600},
-            {1700, 1700, 1700},
-            {1710, 1710, 1710}, //141.5 coord to ensure robot doesn't error mid match
+            {1595, 1560, 1530},
+            {1665, 1640, 1620},
+            {1720, 1720, 1720},
+            {1730, 1730, 1730}, //141.5 coord to ensure robot doesn't error mid match
     };
     public static final Interpolation2D velocityInterpolation = new BilinearInterpolation(xs, ys, velocities);
 

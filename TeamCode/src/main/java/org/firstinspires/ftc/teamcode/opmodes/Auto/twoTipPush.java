@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.config.subsystems.Sensors;
 
 import static org.firstinspires.ftc.teamcode.config.paths.hive2Tip.*;
 
-@Autonomous(name="Two Tip Push")
+@Autonomous(name="Two Tip Push :( :( :( ")
 public class twoTipPush extends CommandOpMode {
     Robot robot;
 
