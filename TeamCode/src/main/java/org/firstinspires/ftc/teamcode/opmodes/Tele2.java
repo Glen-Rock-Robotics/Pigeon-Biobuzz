@@ -155,6 +155,7 @@ public class Tele2 extends CommandOpMode {
         telemetry.addData("shooter speed", robot.flywheel.getVelocity());
         //telemetry.addData("shooter target", robot.flywheel.getTarget());
         telemetry.addData("pose", robot.drivetrain.follower.pose());
+        telemetry.addData("DISTANCE", robot.drivetrain.distance());
         //telemetry.addData("targetpose", Math.toDegrees(robot.drivetrain.headingTargetRadians));
 
         if(robot.drivetrain.follower.pose().y() > 72){

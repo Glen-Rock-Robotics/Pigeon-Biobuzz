@@ -33,7 +33,7 @@ public class Flywheel {
             {1630, 1590, 1580},
             {1620, 1570, 1540},
             {1605, 1560, 1590},
-            {1580, 1590, 1570},
+            {1570, 1570, 1570},
             {1570, 1520, 1490},
             {1585, 1550, 1520},
             {1645, 1620, 1600},
@@ -119,7 +119,6 @@ public class Flywheel {
         //else
         //    setTarget(1550);
     }
-
 
 
     public void setTarget(double velocity) {

@@ -184,7 +184,7 @@ public class Drivetrain {
             angleTwo = Math.toDegrees(Math.atan2(52 - y, 68 - x)) + 180;
             angleOne = (angleOne + angleTwo) * .5;
 
-            aimPosY = 60;
+            aimPosY = 52;
             aimPosX = x + (aimPosY - y) / Math.tan(Math.toRadians(angleOne));
 
 
@@ -203,13 +203,14 @@ public class Drivetrain {
             angleTwo = Math.toDegrees(Math.atan2(88 - y, 68 - x)) + 180;
             angleOne = (angleOne + angleTwo) * .5;
 
-            aimPosY = 80;
+            aimPosY = 88;
             aimPosX = x + (aimPosY - y) / Math.tan(Math.toRadians(angleOne));
 
 
         }
         return Math.sqrt(Math.pow(x - aimPosX, 2) + Math.pow(y - aimPosY, 2));
     }
+
 
     public void startDrive(double forward, double lateral, double turn){
         //follower.manual(forward, lateral, turn);
