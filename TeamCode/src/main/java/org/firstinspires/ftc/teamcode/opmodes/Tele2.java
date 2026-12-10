@@ -89,14 +89,16 @@ public class Tele2 extends CommandOpMode {
 
 
         //aim and shoot
-        if(gamepad2.rightBumperWasPressed() || gamepad2.rightTriggerWasPressed()){
+        //if(gamepad2.rightBumperWasPressed() || gamepad2.rightTriggerWasPressed()){
             if(gamepad2.rightBumperWasPressed()) {
                 robot.drivetrain.follower.stop();
                 hold(robot.drivetrain.follower, new Pose(robot.drivetrain.follower.pose().x(), robot.drivetrain.follower.pose().y(), robot.drivetrain.headingTargetRadians)).schedule();
                 robot.flywheel.activate();
+            }else if(!gamepad2.right_bumper){
+                robot.drivetrain.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
             }
 
-            if(gamepad2.rightTriggerWasPressed()){
+           /* if(gamepad2.rightTriggerWasPressed()){
                 DrivePowers powers = ManualDrive.headingLock(
                         robot.drivetrain.follower,
                         Constants.foresightConfig.headingFeedback.get(),
@@ -112,11 +114,9 @@ public class Tele2 extends CommandOpMode {
                 );
                 robot.drivetrain.follower.manual(powers);
                 robot.flywheel.activate();
-            }
+            }*/
 
-        }else{
-            robot.drivetrain.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
-        }
+
 
         if(gamepad2.rightBumperWasReleased()){
             robot.drivetrain.follower.stop();
@@ -153,16 +153,9 @@ public class Tele2 extends CommandOpMode {
 //        if(gamepad1.dpadLeftWasPressed()) robot.flywheel.kV -= 0.0001;
 
         telemetry.addData("shooter speed", robot.flywheel.getVelocity());
-        telemetry.addData("shooter target", robot.flywheel.getTarget());
+        //telemetry.addData("shooter target", robot.flywheel.getTarget());
         telemetry.addData("pose", robot.drivetrain.follower.pose());
-        telemetry.addData("targetpose", Math.toDegrees(robot.drivetrain.headingTargetRadians));
-        telemetry.addData("kp", robot.flywheel.kP);
-        telemetry.addData("ks", robot.flywheel.kS);
-        telemetry.addData("kv", robot.flywheel.kV);
-        telemetry.addData("--------", 000000);
-        telemetry.addData("DISTANCE FROM GOAL", robot.drivetrain.distance());
-        telemetry.addData("PROJECTED SPEED", robot.flywheel.calculateRPM( robot.drivetrain.distance()));
-        telemetry.addData("K VALUE: ", Flywheel.velocityTransfer);
+        //telemetry.addData("targetpose", Math.toDegrees(robot.drivetrain.headingTargetRadians));
 
         if(robot.drivetrain.follower.pose().y() > 72){
             robot.flywheel.forPose(robot.drivetrain.follower.pose(), new Pose(58, 80));

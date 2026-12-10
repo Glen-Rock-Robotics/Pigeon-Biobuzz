@@ -41,7 +41,7 @@ public class Intake {
         flowerCustom(0);
     }
     public void flower(){
-        flowerCustom(0.12);
+        flowerCustom(0.105);
         flowerEngaged = true;
     }
 
@@ -69,7 +69,7 @@ public class Intake {
     }
 
     public void block(){
-        blocker.setPosition(0.2);
+        blocker.setPosition(0.28);
     }
 
     public void unblock(){

@@ -29,16 +29,16 @@ public class Flywheel {
     private static final double[] ys = {8.5, 13.5, 18.5}; //8.5 as first coord is good because robot physically can't go past this point
     private static final double[][] velocities = {
             ///TODO: tune 13.5 and 18.5
-            {1660, 1700, 1730}, //0 coord to ensure robot doesn't error mid match
-            {1650, 1690, 1720},
-            {1640, 1680, 1710},
-            {1625, 1655, 1795},
-            {1590, 1620, 1760},
-            {1605, 1635, 1775},
-            {1665, 1690, 1840},
-            {1720, 1750, 1710},
-            {1720, 1750, 1710},
-            {1730, 1760, 1720}, //141.5 coord to ensure robot doesn't error mid match
+            {1660, 1620, 1640}, //0 coord to ensure robot doesn't error mid match
+            {1650, 1610, 1600},
+            {1640, 1590, 1560},
+            {1625, 1580, 1610},
+            {1600, 1610, 1590},
+            {1590, 1540, 1510},
+            {1605, 1570, 1540},
+            {1665, 1640, 1620},
+            {1720, 1720, 1720},
+            {1730, 1730, 1730}, //141.5 coord to ensure robot doesn't error mid match
     };
     public static final Interpolation2D velocityInterpolation = new BilinearInterpolation(xs, ys, velocities);
 

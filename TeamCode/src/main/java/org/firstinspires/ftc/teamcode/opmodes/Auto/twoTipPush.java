@@ -57,7 +57,7 @@ public class twoTipPush extends CommandOpMode {
                                 instant(robot.intake::unblock),
                                 robot.intake.start()
                         ),
-                        waitMs(1200),
+                        waitMs(2000),
                         robot.unshoot(),
                         robot.intake.start(),
                         follow(robot.drivetrain.follower, aligningFour()),
