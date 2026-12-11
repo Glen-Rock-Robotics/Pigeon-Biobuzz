@@ -41,7 +41,7 @@ public class Intake {
         flowerCustom(0);
     }
     public void flower(){
-        flowerCustom(0.105);
+        flowerCustom(0.115);
         flowerEngaged = true;
     }
 

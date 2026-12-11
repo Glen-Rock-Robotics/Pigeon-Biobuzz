@@ -97,6 +97,7 @@ public class TeleSolo extends CommandOpMode {
 
         telemetry.addData("shooter speed", robot.flywheel.getVelocity());
         telemetry.addData("shooter target", robot.flywheel.getTarget());
+        telemetry.addData("shooter adjust", robot.flywheel.adjustSpeed);
         telemetry.addData("pose", robot.drivetrain.follower.pose());
         telemetry.addData("targetpose", Math.toDegrees(robot.drivetrain.headingTargetRadians));
 

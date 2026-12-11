@@ -17,7 +17,7 @@ public class Flywheel {
 
     private boolean shooterOn = false;
     private double targetSpeed = 1570;
-    private double adjustSpeed = 0;
+    public double adjustSpeed = 0;
 
     public static double kS = 0.03, kV = 0.0004, kP = 0.005;
     //kS stands for "static." It's the greatest power you can give the flywheel motor(s) without it moving. So it should be a really small number below like 0.05 or something. You should increase it until it begins to move and then decrease it until it stops moving again.
@@ -28,13 +28,12 @@ public class Flywheel {
     private static final double[] xs = {0, 15, 30, 45, 60, 75, 90, 105, 120, 141.5};
     private static final double[] ys = {8.5, 13.5, 18.5}; //8.5 as first coord is good because robot physically can't go past this point
     private static final double[][] velocities = {
-            ///TODO: tune 13.5 and 18.5
             {1640, 1600, 1620}, //0 coord to ensure robot doesn't error mid match
             {1630, 1590, 1580},
-            {1620, 1570, 1540},
-            {1605, 1560, 1590},
-            {1570, 1570, 1570},
-            {1570, 1520, 1490},
+            {1580, 1530, 1500},
+            {1565, 1520, 1560},//middle
+            {1570, 1580, 1560},
+            {1600, 1550, 1520},
             {1585, 1550, 1520},
             {1645, 1620, 1600},
             {1700, 1700, 1700},

@@ -26,15 +26,15 @@ public class hive2TipOptimized {
     public static final Pose shootFlower1 = poseFactory.of(60, 130, 90);
 
     public static final Pose getReadyFlower2 = poseFactory.of(23, 47, 180);
-    public static final Pose point10Control1 = poseFactory.of(23.3296, 129.6479, 0);
+    public static final Pose point10Control1 = poseFactory.of(23, 130, 0);
     public static final Pose intakeFlower2 = poseFactory.of(11.5, 48.5, 180);
     public static final Pose getReadyToPush = poseFactory.of(23, 47, 180);
     public static final Pose pushing = poseFactory.of(12, 87, 270);
 
     public static final Pose readyShootFlower2 = poseFactory.of(59, 124, 90);
     public static final Pose shootFlower2 = poseFactory.of(60, 125, 90);
-    public static final Pose point14Control1 = poseFactory.of(33.2041, 82.6594, 0);
-    public static final Pose point14Control2 = poseFactory.of(29.3936, 129.8374, 0);
+    public static final Pose point14Control1 = poseFactory.of(33, 83, 0);
+    public static final Pose point14Control2 = poseFactory.of(29, 130, 0);
     public static final Pose park = poseFactory.of(12, 125, 180);
 
     public static final Pose controlPoint2 = poseFactory.of(16, 8, 90);
@@ -98,7 +98,7 @@ public class hive2TipOptimized {
     }
 
     public static Path shootFlower2() {
-        return Paths.line(readyShootFlower2, shootFlower2).linear(pushing, shootFlower2);
+        return Paths.line(readyShootFlower2, shootFlower2).linear(pushing, shootFlower2, .5);
     }
 
 

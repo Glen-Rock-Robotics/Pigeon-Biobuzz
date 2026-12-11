@@ -9,7 +9,6 @@ import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.aligningFour;
-import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.getReadyFlower1;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.getReadyFlower2;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.getReadyToPush;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.goBackFour;
@@ -100,6 +99,7 @@ public class twoTipPushOptimized extends CommandOpMode {
                         ///if onefailed is on (as set by the beginning init loop), then skip and just do assurance shots
                         conditional(
                                 () -> oneFailed,
+                                waitMs(10),
                                 race(
                                         sequential(
                                                 waitUntil(() -> (robot.sensors.getAprilTag() == Sensors.AprilTag.RED_AUDIENCE) || (robot.sensors.getAprilTag() == Sensors.AprilTag.BLUE_FIELD)),
@@ -111,48 +111,37 @@ public class twoTipPushOptimized extends CommandOpMode {
                                                 instant(() -> oneFailed = false)
                                         )
 
-                                ),
-                                waitMs(10)
+                                )
                         ),
 
 
 
                         conditional(
                                 () -> (oneFailed),
-                                sequential(
+                                parallel(
                                         instant(robot.flywheel::activate),
                                         robot.shoot()
                                         ),
-                                waitMs(10)
-                        ),
-                        follow(robot.drivetrain.follower, getReadyFlower1()).with(
-                                waitUntil(() -> robot.drivetrain.follower.completion() > .3).then(
-                                        instant(robot.flywheel::activate)
-                                )
-
-                        ),
-                        conditional(
-                                () -> (oneFailed),
-                                sequential(
-                                        waitMs(10)
-                                ),
-                                sequential(
-                                        robot.shoot()
-                                )
+                                waitMs(10000)
                         ),
 
                         instant(() -> robot.intake.start()),
                         parallel(
                             race(
-                                follow(robot.drivetrain.follower, intakeFlower1()),
+                                follow(robot.drivetrain.follower, intakeFlower1()).with(
+                                        waitUntil(() -> robot.drivetrain.follower.completion() > .3).then(
+                                                instant(robot.flywheel::activate)
+                                        )
+
+                                ),
                                 waitMs(2000)
                             ),
                             sequential(
-                                    waitMs(500),
+                                    waitMs(2500),
                                     instant(() -> robot.intake.flower())
                             )
                         ),
-                        instant(robot.flywheel::activate),
+                        //instant(robot.flywheel::activate),
 //                        parallel(
 //                                sequential(
 //                                        waitMs(500),
@@ -170,8 +159,14 @@ public class twoTipPushOptimized extends CommandOpMode {
                                 )
                         ),
                         robot.intake.start(),
-                        follow(robot.drivetrain.follower, intakeFlower2()),
-                        waitMs(1000),
+                        race(
+                                sequential(
+                                        follow(robot.drivetrain.follower, intakeFlower2()),
+                                        waitMs(1000)
+                                ),
+                                waitMs(2000)
+                        ),
+
                         parallel(
                                 sequential(
                                         waitMs(500),

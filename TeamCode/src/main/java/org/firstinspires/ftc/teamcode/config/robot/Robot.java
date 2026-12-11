@@ -77,7 +77,7 @@ public class Robot {
         return sequential(
                 race(
                         waitMs(1000),
-                        waitUntil(() -> flywheel.atTarget())
+                        waitUntil(flywheel::atTarget)
                 ),
                 parallel(
                         instant(intake::unblock),
@@ -91,7 +91,7 @@ public class Robot {
         return sequential(
                 race(
                         waitMs(1000),
-                        waitUntil(() -> flywheel.atTarget())
+                        waitUntil(flywheel::atTarget)
                 ),
                 parallel(
                         instant(intake::unblock),
