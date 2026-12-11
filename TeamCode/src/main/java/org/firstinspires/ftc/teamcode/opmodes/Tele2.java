@@ -29,6 +29,9 @@ public class Tele2 extends CommandOpMode {
     public void init() {
         robot = new Robot(hardwareMap);
         robot.drivetrain.follower.setPose(robot.startPose);
+
+        robot.intake.block();
+        robot.intake.unflower();
         //robot.drivetrain.follower.
 
         //multipleTelemetry = new MultipleTelemetry(FtcDashboard.getInstance().getTelemetry(), telemetry);
@@ -70,8 +73,8 @@ public class Tele2 extends CommandOpMode {
         if(gamepad1.squareWasPressed())robot.intake.flower();
         if(gamepad1.circleWasPressed())robot.intake.unflower();
 //
-        if(gamepad2.dpadUpWasPressed() || gamepad1.dpadUpWasPressed()) Flywheel.velocityTransfer += .05;
-        if(gamepad2.dpadDownWasPressed() || gamepad1.dpadDownWasPressed()) Flywheel.velocityTransfer -= .05;
+        if(gamepad2.dpadUpWasPressed() || gamepad1.dpadUpWasPressed()) robot.flywheel.adjustTarget(5);
+        if(gamepad2.dpadDownWasPressed() || gamepad1.dpadDownWasPressed()) robot.flywheel.adjustTarget(-5);
 
         //robot.flywheel.forPose(robot.follower.pose(), robot.shootTarget);
 

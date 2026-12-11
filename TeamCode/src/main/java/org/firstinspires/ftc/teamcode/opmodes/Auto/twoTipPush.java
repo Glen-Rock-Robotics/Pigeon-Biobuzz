@@ -39,7 +39,7 @@ public class twoTipPush extends CommandOpMode {
 
         schedule(
                 sequential(
-                        instant(() -> robot.flywheel.setTarget(1600)),
+                        instant(() -> robot.flywheel.setTarget(1550)),
                         instant(robot.flywheel::activate),
                         parallel(
                                 //follow(robot.drivetrain.follower, shootingPreloads()).with(),
@@ -80,8 +80,14 @@ public class twoTipPush extends CommandOpMode {
 
                                 waitMs(1000)
                         ),
-                        follow(robot.drivetrain.follower, goBackFour()),
-                        robot.intake.stop(),
+                        parallel(
+                                follow(robot.drivetrain.follower, goBackFour()),
+                                sequential(
+                                        waitMs(1000),
+                                        robot.intake.stop()
+                                        )
+                        ),
+
                         follow(robot.drivetrain.follower, shootFour()),
                         //instant(() -> robot.flywheel.setTarget(1550)),
 
@@ -134,10 +140,14 @@ public class twoTipPush extends CommandOpMode {
                             race(
                                     parallel(
                                             follow(robot.drivetrain.follower, intakeFlower1()),
-                                            waitMs(2200)
+                                            waitMs(4000)
 
                                     ),
-                                    waitMs(3200)
+                                    sequential(
+                                            //if robot doesnt finish in 1500, stop
+                                            waitMs(1500),
+                                            instant(() -> robot.drivetrain.follower.stop())
+                                    )
                             ),
                             sequential(
                                     instant(robot.flywheel::activate),
@@ -168,27 +178,23 @@ public class twoTipPush extends CommandOpMode {
                                         follow(robot.drivetrain.follower, intakeFlower2()),
                                         waitMs(1000)
                                 ),
-                                waitMs(2000)
+                                waitMs(3000)
                         ),
 
                         parallel(
                                 sequential(
-                                        waitMs(500),
+                                        waitMs(1000),
                                         instant(() -> robot.intake.unflower())
                                 ),
-                                follow(robot.drivetrain.follower, getReadyToPush())
+                                follow(robot.drivetrain.follower, backUpFlower2())
                         ),
-                        follow(robot.drivetrain.follower, pushing()),
+                        //follow(robot.drivetrain.follower, pushing()),
                         //robot.intake.stop(),
                         instant(() -> robot.flywheel.setTarget(1550)),
-                        follow(robot.drivetrain.follower, readyShootFlower2()),
                         follow(robot.drivetrain.follower, shootFlower2()).with(
                                 parallel(
                                         waitUntil(() -> robot.drivetrain.follower.completion() > .4).then(
-                                                parallel(
-                                                        instant(robot.flywheel::activate),
-                                                        instant(() -> robot.intake.unflower())
-                                                )
+                                                        instant(robot.flywheel::activate)
                                         )
                                 )
 

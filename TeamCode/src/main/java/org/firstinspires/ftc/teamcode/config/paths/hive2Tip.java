@@ -25,8 +25,10 @@ public class hive2Tip {
     public static final Pose shootFlower1 = poseFactory.of(60, 130, 90);
 
     public static final Pose getReadyFlower2 = poseFactory.of(23, 47, 180);
-    public static final Pose point10Control1 = poseFactory.of(23.3296, 129.6479, 0);
+    public static Pose getReadyFlower2ControlA = poseFactory.of(50.3949, 101.7317, 0);
+    public static Pose getReadyFlower2ControlB = poseFactory.of(22.141, 99.8302, 0);
     public static final Pose intakeFlower2 = poseFactory.of(11.5, 48.5, 180);
+   /*
     public static final Pose getReadyToPush = poseFactory.of(23, 47, 180);
     public static final Pose pushing = poseFactory.of(12, 87, 270);
 
@@ -35,6 +37,20 @@ public class hive2Tip {
     public static final Pose point14Control1 = poseFactory.of(33.2041, 82.6594, 0);
     public static final Pose point14Control2 = poseFactory.of(29.3936, 129.8374, 0);
     public static final Pose park = poseFactory.of(12, 125, 180);
+*/
+    /*
+   public static final Pose getReadyToPush = poseFactory.of(23, 47, 180);
+
+    public static final Pose pushing = poseFactory.of(12, 87, 270);
+    public static final Pose shootFlower2 = poseFactory.of(24.2924, 122.9272, 135);
+    public static Pose point2Control1 = poseFactory.of(47.3761, 81.6931, 0);
+    public static Pose park = poseFactory.of(12, 125, 135);
+*/
+    public static final Pose backUpSecondFlower = poseFactory.of(32, 48.5, 90);
+
+    public static  final Pose shootFlower2 = poseFactory.of(34, 130, 120);
+    public static  final Pose park = poseFactory.of(12.4221, 91.083, -18.1778);
+    public static  final Pose point3Control1 = poseFactory.of(35.6326, 83.4618, 0);
 
     public static final Pose controlPoint2 = poseFactory.of(16, 8, 90);
     public static final Pose controlPoint3 = poseFactory.of(42, 130, 90);
@@ -81,40 +97,22 @@ public class hive2Tip {
     }
 
     public static Path getReadyFlower2() {
-        return Paths.curve(intakeFlower1, point10Control1, getReadyFlower2).linear(intakeFlower1, getReadyFlower2);
+        return Paths.curve(intakeFlower1, getReadyFlower2ControlA, getReadyFlower2ControlB,  getReadyFlower2).linear(intakeFlower1, getReadyFlower2);
     }
 
     public static Path intakeFlower2() {
         return Paths.line(getReadyFlower2, intakeFlower2).constant(intakeFlower2);
     }
-
-    public static  Path getReadyToPush() {
-        return Paths.line(intakeFlower2, getReadyToPush).constant(getReadyToPush);
-    }
-
-    public static Path pushing() {
-        return Paths.line(getReadyToPush, pushing).reverseTangent();
-    }
-
-    public static Path readyShootFlower2() {
-        return Paths.curve(pushing, point14Control1, point14Control2, readyShootFlower2).constant(pushing);//.heading(Interpolator.piecewise().until(0.5, Interpolator.constant(pushing)).until(1, Interpolator.linear(pushing, shootFlower2)));
+    public static Path backUpFlower2() {
+        return Paths.line(intakeFlower2, backUpSecondFlower).linear(intakeFlower2, backUpSecondFlower);
     }
 
     public static Path shootFlower2() {
-        return Paths.line(readyShootFlower2, getReadyFlower1).linear(readyShootFlower2, shootFlower2);
+        return Paths.line(backUpSecondFlower, shootFlower2).linear(backUpSecondFlower, shootFlower2, .3);
     }
 
     public static Path parking() {
-        return Paths.line(shootFlower2, park).tangent();
-    }
-
-
-    public static Path makeLastTip() {
-        return Paths.line(shootFlower2, shootFour).linear(shootFlower2, shootFour, 0.1);
-    }
-
-    public static Path otherParking(){
-        return Paths.curve(shootFour, controlPoint2, controlPoint3, park).constant(shootFour);
+        return Paths.curve(shootFlower2, point3Control1, park).reverseTangent();
     }
 
 }
