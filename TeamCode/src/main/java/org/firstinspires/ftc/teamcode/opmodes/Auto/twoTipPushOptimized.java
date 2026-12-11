@@ -18,7 +18,7 @@ import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.inta
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.parking;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.pushing;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.ready;
-import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.readyShootFlower2;
+//import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.readyShootFlower2;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.shootFlower1;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.shootFlower2;
 import static org.firstinspires.ftc.teamcode.config.paths.hive2TipOptimized.shootFour;
@@ -174,9 +174,11 @@ public class twoTipPushOptimized extends CommandOpMode {
                                 ),
                                 follow(robot.drivetrain.follower, getReadyToPush())
                         ),
-                        follow(robot.drivetrain.follower, pushing()),
+                        race(
+                            follow(robot.drivetrain.follower, pushing()),
+                                waitMs(6000)
+                        ),
                         //robot.intake.stop(),
-                        follow(robot.drivetrain.follower, readyShootFlower2()),
                         follow(robot.drivetrain.follower, shootFlower2()).with(
                                 parallel(
                                         waitUntil(() -> robot.drivetrain.follower.completion() > .4).then(
