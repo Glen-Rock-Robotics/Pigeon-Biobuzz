@@ -21,13 +21,13 @@ public class hive2Tip {
     public static final Pose getReadyFlower1 = poseFactory.of(61, 133, 90);
 
     public static final Pose controlPoint1 = poseFactory.of(52, 100, 90);
-    public static final Pose intakeFlower1 = poseFactory.of(48, 133, 102);
+    public static final Pose intakeFlower1 = poseFactory.of(47, 134.5, 100);
     public static final Pose shootFlower1 = poseFactory.of(60, 130, 90);
 
     public static final Pose getReadyFlower2 = poseFactory.of(23, 47, 180);
     public static Pose getReadyFlower2ControlA = poseFactory.of(50.3949, 101.7317, 0);
     public static Pose getReadyFlower2ControlB = poseFactory.of(22.141, 99.8302, 0);
-    public static final Pose intakeFlower2 = poseFactory.of(11.5, 48.5, 180);
+    public static final Pose intakeFlower2 = poseFactory.of(11, 47.5, 180);
    /*
     public static final Pose getReadyToPush = poseFactory.of(23, 47, 180);
     public static final Pose pushing = poseFactory.of(12, 87, 270);
@@ -46,10 +46,10 @@ public class hive2Tip {
     public static Pose point2Control1 = poseFactory.of(47.3761, 81.6931, 0);
     public static Pose park = poseFactory.of(12, 125, 135);
 */
-    public static final Pose backUpSecondFlower = poseFactory.of(32, 48.5, 90);
+    public static final Pose backUpSecondFlower = poseFactory.of(32, 47.5, 90);
 
     public static  final Pose shootFlower2 = poseFactory.of(34, 130, 120);
-    public static  final Pose park = poseFactory.of(12.4221, 91.083, -18.1778);
+    public static  final Pose park = poseFactory.of(15, 91.083, -18.1778);
     public static  final Pose point3Control1 = poseFactory.of(35.6326, 83.4618, 0);
 
     public static final Pose controlPoint2 = poseFactory.of(16, 8, 90);

@@ -20,11 +20,13 @@ import org.firstinspires.ftc.teamcode.config.subsystems.Sensors;
 
 import static org.firstinspires.ftc.teamcode.config.paths.hive2Tip.*;
 
-@Autonomous(name="Two Tip Push :( :( :( ")
+@Autonomous(name="Two Tip :)")
 public class twoTipPush extends CommandOpMode {
     Robot robot;
 
     boolean oneFailed = false;
+
+    int shooterSpeed = 1550;
 
     @Override
     public void init() {
@@ -39,7 +41,7 @@ public class twoTipPush extends CommandOpMode {
 
         schedule(
                 sequential(
-                        instant(() -> robot.flywheel.setTarget(1550)),
+                        instant(() -> robot.flywheel.setTarget(shooterSpeed)),
                         instant(robot.flywheel::activate),
                         parallel(
                                 //follow(robot.drivetrain.follower, shootingPreloads()).with(),
@@ -136,16 +138,17 @@ public class twoTipPush extends CommandOpMode {
                         ),
 
                         instant(() -> robot.intake.start()),
+                        instant(() -> robot.flywheel.setTarget(shooterSpeed - 10)),
                         parallel(
                             race(
                                     parallel(
-                                            follow(robot.drivetrain.follower, intakeFlower1()),
-                                            waitMs(4000)
+                                            follow(robot.drivetrain.follower, intakeFlower1())
+                                            //waitMs(1000)
 
                                     ),
                                     sequential(
                                             //if robot doesnt finish in 1500, stop
-                                            waitMs(1500),
+                                            waitMs(2000),
                                             instant(() -> robot.drivetrain.follower.stop())
                                     )
                             ),
@@ -153,9 +156,10 @@ public class twoTipPush extends CommandOpMode {
                                     instant(robot.flywheel::activate),
                                     waitMs(500),
                                     instant(() -> robot.intake.flower()),
-                                    robot.shoot()
+                                    robot.shoot(3500)
                             )
                         ),
+                        //waitMs(2000),
 //                        parallel(
 //                                sequential(
 //                                        waitMs(500),
@@ -166,21 +170,23 @@ public class twoTipPush extends CommandOpMode {
 //                        robot.shoot(),
                         parallel(
                                 follow(robot.drivetrain.follower, getReadyFlower2()),
-                                robot.unshoot(),
                                 sequential(
                                         waitMs(2100),
                                         instant(() -> robot.intake.flower())
+                                ),
+                                sequential(
+                                        waitMs(1500),
+                                        instant(() -> robot.unshoot())
                                 )
                         ),
                         robot.intake.start(),
                         race(
-                                parallel(
-                                        follow(robot.drivetrain.follower, intakeFlower2()),
-                                        waitMs(1000)
+                                sequential(
+                                        follow(robot.drivetrain.follower, intakeFlower2())
                                 ),
-                                waitMs(3000)
+                                waitMs(1500)
                         ),
-
+                        waitMs(1000),
                         parallel(
                                 sequential(
                                         waitMs(1000),
@@ -190,7 +196,7 @@ public class twoTipPush extends CommandOpMode {
                         ),
                         //follow(robot.drivetrain.follower, pushing()),
                         //robot.intake.stop(),
-                        instant(() -> robot.flywheel.setTarget(1550)),
+                        instant(() -> robot.flywheel.setTarget(shooterSpeed + 10)),
                         follow(robot.drivetrain.follower, shootFlower2()).with(
                                 parallel(
                                         waitUntil(() -> robot.drivetrain.follower.completion() > .4).then(
@@ -210,7 +216,14 @@ public class twoTipPush extends CommandOpMode {
         if (gamepad1.xWasPressed()) {
             oneFailed = !oneFailed;
         }
+        if (gamepad1.dpadUpWasPressed()) {
+            shooterSpeed += 5;
+        }
+        if (gamepad1.dpadDownWasPressed()) {
+            shooterSpeed -= 5;
+        }
         telemetry.addData("apriltag?", robot.sensors.getAprilTag());
+        telemetry.addData("shooterspeed?", shooterSpeed);
         telemetry.addData("assume first failed? (corner four needed to tip): ", oneFailed);
         telemetry.update();
     }

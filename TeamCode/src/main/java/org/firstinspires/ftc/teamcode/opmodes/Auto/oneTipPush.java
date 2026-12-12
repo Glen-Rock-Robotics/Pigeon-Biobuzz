@@ -8,13 +8,14 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.config.CommandOpMode;
 import org.firstinspires.ftc.teamcode.config.robot.Robot;
 
 import static org.firstinspires.ftc.teamcode.config.paths.hive1Tip.*;
-
-@Autonomous
+@Disabled
+@Autonomous(name="One Tip :(")
 public class oneTipPush extends CommandOpMode {
     Robot robot;
 

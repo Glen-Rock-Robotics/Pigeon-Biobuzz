@@ -90,34 +90,13 @@ public class Tele2 extends CommandOpMode {
             robot.flywheel.deactivate();
         }
 
-
-        //aim and shoot
-        //if(gamepad2.rightBumperWasPressed() || gamepad2.rightTriggerWasPressed()){
-            if(gamepad2.rightBumperWasPressed()) {
-                robot.drivetrain.follower.stop();
-                hold(robot.drivetrain.follower, new Pose(robot.drivetrain.follower.pose().x(), robot.drivetrain.follower.pose().y(), robot.drivetrain.headingTargetRadians)).schedule();
-                robot.flywheel.activate();
-            }else if(!gamepad2.right_bumper){
-                robot.drivetrain.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
-            }
-
-           /* if(gamepad2.rightTriggerWasPressed()){
-                DrivePowers powers = ManualDrive.headingLock(
-                        robot.drivetrain.follower,
-                        Constants.foresightConfig.headingFeedback.get(),
-                        new DrivePowers(
-                                -gamepad1.left_stick_y,
-                                -gamepad1.left_stick_x,
-                                -gamepad1.right_stick_x
-                        ),
-                        robot.drivetrain.headingTargetRadians,
-                        Constants.foresightConfig.headingBrakeCoefficients.get().x(),
-                        Constants.foresightConfig.headingBrakeCoefficients.get().y(),
-                        0.5
-                );
-                robot.drivetrain.follower.manual(powers);
-                robot.flywheel.activate();
-            }*/
+        if(gamepad2.rightBumperWasPressed()) {
+            robot.drivetrain.follower.stop();
+            hold(robot.drivetrain.follower, new Pose(robot.drivetrain.follower.pose().x(), robot.drivetrain.follower.pose().y(), robot.drivetrain.headingTargetRadians)).schedule();
+            robot.flywheel.activate();
+        }else if(!gamepad2.right_bumper){
+            robot.drivetrain.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+        }
 
 
 
@@ -155,10 +134,10 @@ public class Tele2 extends CommandOpMode {
 //        if(gamepad1.dpadRightWasPressed()) robot.flywheel.kV += 0.0001;//robot.flywheel.adjustTarget(100);
 //        if(gamepad1.dpadLeftWasPressed()) robot.flywheel.kV -= 0.0001;
 
-        telemetry.addData("shooter speed", robot.flywheel.getVelocity());
-        //telemetry.addData("shooter target", robot.flywheel.getTarget());
+//        telemetry.addData("shooter speed", robot.flywheel.getVelocity());
+      telemetry.addData("shooter target", robot.flywheel.getTarget());
         telemetry.addData("pose", robot.drivetrain.follower.pose());
-        telemetry.addData("DISTANCE", robot.drivetrain.distance());
+//        telemetry.addData("DISTANCE", robot.drivetrain.distance());
         telemetry.addData("shooter adjust", robot.flywheel.adjustSpeed);
 
         //telemetry.addData("targetpose", Math.toDegrees(robot.drivetrain.headingTargetRadians));

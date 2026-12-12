@@ -69,7 +69,7 @@ public class Intake {
     }
 
     public void block(){
-        blocker.setPosition(0.3);
+        blocker.setPosition(0.2);
     }
 
     public void unblock(){
