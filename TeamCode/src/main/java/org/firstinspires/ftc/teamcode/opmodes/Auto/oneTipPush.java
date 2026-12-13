@@ -14,8 +14,7 @@ import org.firstinspires.ftc.teamcode.config.CommandOpMode;
 import org.firstinspires.ftc.teamcode.config.robot.Robot;
 
 import static org.firstinspires.ftc.teamcode.config.paths.hive1Tip.*;
-@Disabled
-@Autonomous(name="One Tip :(")
+@Autonomous(name="One Tip + Push :(")
 public class oneTipPush extends CommandOpMode {
     Robot robot;
 
@@ -46,6 +45,7 @@ public class oneTipPush extends CommandOpMode {
                         robot.intake.start(),
                         waitMs(3000),
                         robot.unshoot(),
+                        robot.intake.stop(),
                         follow(robot.drivetrain.follower, alignToPush()),
                         follow(robot.drivetrain.follower, pushing()).until(() -> robot.drivetrain.follower.completion() > 0.95),
                         follow(robot.drivetrain.follower, leaving())

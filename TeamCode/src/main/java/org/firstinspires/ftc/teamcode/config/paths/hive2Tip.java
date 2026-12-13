@@ -21,7 +21,7 @@ public class hive2Tip {
     public static final Pose getReadyFlower1 = poseFactory.of(61, 133, 90);
 
     public static final Pose controlPoint1 = poseFactory.of(52, 100, 90);
-    public static final Pose intakeFlower1 = poseFactory.of(47, 134.5, 100);
+    public static final Pose intakeFlower1 = poseFactory.of(47, 134, 100);
     public static final Pose shootFlower1 = poseFactory.of(60, 130, 90);
 
     public static final Pose getReadyFlower2 = poseFactory.of(23, 47, 180);
@@ -49,7 +49,7 @@ public class hive2Tip {
     public static final Pose backUpSecondFlower = poseFactory.of(32, 47.5, 90);
 
     public static  final Pose shootFlower2 = poseFactory.of(34, 130, 120);
-    public static  final Pose park = poseFactory.of(15, 91.083, -18.1778);
+    public static  final Pose park = poseFactory.of(15, 91, -18.1778);
     public static  final Pose point3Control1 = poseFactory.of(35.6326, 83.4618, 0);
 
     public static final Pose controlPoint2 = poseFactory.of(16, 8, 90);

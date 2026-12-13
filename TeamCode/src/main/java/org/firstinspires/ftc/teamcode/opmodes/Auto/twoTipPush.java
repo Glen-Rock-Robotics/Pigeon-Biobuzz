@@ -26,7 +26,7 @@ public class twoTipPush extends CommandOpMode {
 
     boolean oneFailed = false;
 
-    int shooterSpeed = 1550;
+    int shooterSpeed = 1560;
 
     @Override
     public void init() {
@@ -156,7 +156,7 @@ public class twoTipPush extends CommandOpMode {
                                     instant(robot.flywheel::activate),
                                     waitMs(500),
                                     instant(() -> robot.intake.flower()),
-                                    robot.shoot(3500)
+                                    robot.shoot(3000)
                             )
                         ),
                         //waitMs(2000),
@@ -186,7 +186,7 @@ public class twoTipPush extends CommandOpMode {
                                 ),
                                 waitMs(1500)
                         ),
-                        waitMs(1000),
+                        waitMs(800),
                         parallel(
                                 sequential(
                                         waitMs(1000),
@@ -197,6 +197,7 @@ public class twoTipPush extends CommandOpMode {
                         //follow(robot.drivetrain.follower, pushing()),
                         //robot.intake.stop(),
                         instant(() -> robot.flywheel.setTarget(shooterSpeed + 10)),
+                        robot.intake.stop(),
                         follow(robot.drivetrain.follower, shootFlower2()).with(
                                 parallel(
                                         waitUntil(() -> robot.drivetrain.follower.completion() > .4).then(
